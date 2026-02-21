@@ -1,0 +1,15 @@
+[Unit]
+Description=Mythril Monitoring Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=MONITOR_URL=http://YOUR_SERVER_IP:8880
+Environment=PUSH_INTERVAL=60
+ExecStart=/usr/bin/python3 /opt/mythril-agent/agent.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
